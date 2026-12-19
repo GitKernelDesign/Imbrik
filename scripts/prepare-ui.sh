@@ -12,10 +12,15 @@ SRC=$(ls "$ROOT"/Imbrik-v*.html | sort -V | tail -1)
 # --- Electron : copie brute ------------------------------------------------
 mkdir -p "$ROOT/electron/app"
 cp "$SRC" "$ROOT/electron/app/index.html"
+# L'icône accompagne le document : favicon du <link rel="icon">, et icône de
+# fenêtre / barre des tâches lue par main.js. Les deux viennent d'icon.svg.
+cp "$ROOT/icon.svg" "$ROOT/electron/app/icon.svg"
+cp "$ROOT/electron/build/icon.png" "$ROOT/electron/app/icon.png"
 
 # --- Tauri : copie + pont natif -------------------------------------------
 mkdir -p "$ROOT/ui-dist"
 cp "$ROOT/src-tauri/src/bridge.js" "$ROOT/ui-dist/bridge.js"
+cp "$ROOT/icon.svg" "$ROOT/ui-dist/icon.svg"
 
 # injection de <script src="bridge.js"></script> juste avant </head>
 python3 - "$SRC" "$ROOT/ui-dist/index.html" <<'PY'
@@ -32,5 +37,5 @@ if "bridge.js" not in html:
 open(dest, "w", encoding="utf-8").write(html)
 PY
 
-echo "ui-dist/index.html      <- $(basename "$SRC") (+ bridge.js)"
-echo "electron/app/index.html <- $(basename "$SRC")"
+echo "ui-dist/index.html      <- $(basename "$SRC") (+ bridge.js, icon.svg)"
+echo "electron/app/index.html <- $(basename "$SRC") (+ icon.svg, icon.png)"

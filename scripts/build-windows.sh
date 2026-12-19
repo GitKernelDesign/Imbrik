@@ -14,6 +14,13 @@ set -e
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 CIBLE=x86_64-pc-windows-msvc
 
+# Icônes des paquets, rendues depuis icon.svg (source unique).
+if command -v node >/dev/null 2>&1; then
+  node "$ROOT/scripts/make-icons.mjs" || exit 1
+else
+  echo "Node.js absent : icônes existantes de src-tauri/icons conservées." >&2
+fi
+
 sh "$ROOT/scripts/prepare-ui.sh"
 
 cd "$ROOT/src-tauri"

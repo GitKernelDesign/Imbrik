@@ -27,6 +27,12 @@ command -v node >/dev/null 2>&1 || {
 export ELECTRON_CACHE=${ELECTRON_CACHE:-$HOME/.cache/electron}
 export ELECTRON_BUILDER_CACHE=${ELECTRON_BUILDER_CACHE:-$HOME/.cache/electron-builder}
 
+# Les icônes des paquets sont rendues depuis icon.svg : une seule source, donc
+# la même icône dans l'AppImage, l'exécutable Windows, le .app et l'onglet du
+# navigateur. Idempotent, à refaire après toute retouche du SVG.
+echo "== Icônes depuis icon.svg =="
+node "$ROOT/scripts/make-icons.mjs"
+
 sh "$ROOT/scripts/prepare-ui.sh"
 
 cd "$ROOT/electron"

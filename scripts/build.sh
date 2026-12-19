@@ -15,6 +15,13 @@ if [ -d "$PREFIX/usr/lib/x86_64-linux-gnu/pkgconfig" ]; then
   export LIBRARY_PATH="$PREFIX/usr/lib/x86_64-linux-gnu${LIBRARY_PATH:+:$LIBRARY_PATH}"
 fi
 
+# Icônes des paquets Tauri, rendues depuis icon.svg (source unique).
+if command -v node >/dev/null 2>&1; then
+  node "$ROOT/scripts/make-icons.mjs" || exit 1
+else
+  echo "Node.js absent : icônes existantes de src-tauri/icons conservées." >&2
+fi
+
 sh "$ROOT/scripts/prepare-ui.sh"
 
 cd "$ROOT/src-tauri"

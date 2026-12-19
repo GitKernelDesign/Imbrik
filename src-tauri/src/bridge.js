@@ -1,6 +1,6 @@
 // Pont entre l'application HTML (pensée pour un navigateur) et la webview Tauri.
 // Ce fichier n'est injecté que dans ui-dist/index.html par scripts/prepare-ui.sh :
-// Imbrik-v1.5.0.html reste utilisable tel quel dans un navigateur.
+// Imbrik-v1.5.1.html reste utilisable tel quel dans un navigateur.
 //
 // Deux fonctions du navigateur n'existent pas dans une webview :
 //   * le téléchargement d'un fichier via <a download> + URL.createObjectURL ;

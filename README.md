@@ -12,6 +12,14 @@
 - Export du plan de découpe (CSV, PNG, impression / PDF)
 - **Étiquettes d'identification** pour les pièces découpées et les chutes : 105 × 57 mm, 10 par feuille A4
 
+### Nouveautés de la version 1.5.1
+
+- **Icône unique, rendue depuis `icon.svg`** : onglet du navigateur, logo de l'en-tête, AppImage, exécutables Windows et `.app` macOS partent tous du même fichier. Le rendu précédent était décalé et rognait le coin supérieur gauche de l'icône.
+- **Icônes nettes à toutes les tailles** : 16 → 1024 px sous Linux (barre des tâches, menus), 7 tailles dans l'`.ico` Windows, `.icns` macOS depuis le 1024 px.
+- **Icône de fenêtre embarquée** dans chaque paquet, et `desktopName` synchronisé avec l'entrée `.desktop` : la fenêtre est rattachée à son icône sous Linux.
+
+Aucun changement de comportement de l'optimiseur : le moteur de découpe, les étiquettes et les exports sont ceux de la 1.5.0, décrits ci-dessous.
+
 ### Nouveautés de la version 1.5.0
 
 - **Critère d'optimisation au choix** : « Moins de panneaux » (moins de plaques entamées) ou « Moins de matière » (surface consommée minimale quand plusieurs formats sont en stock).
@@ -26,20 +34,20 @@
 
 ## Code source
 
-L'application est un fichier HTML autonome, 100 % local (aucune donnée envoyée) : [`Imbrik-v1.5.0.html`](Imbrik-v1.5.0.html). Ouvrez-le directement dans un navigateur pour l'utiliser.
+L'application est un fichier HTML autonome, 100 % local (aucune donnée envoyée) : [`Imbrik-v1.5.1.html`](Imbrik-v1.5.1.html). Ouvrez-le directement dans un navigateur pour l'utiliser. L'onglet reprend [`icon.svg`](icon.svg) : laissez-le à côté du fichier pour l'afficher.
 
 ## Applications de bureau
 
-Les applications sont empaquetées avec **Electron** à partir du fichier HTML : l'interface est exactement celle du dépôt, sans ajout ni retouche. L'icône (`icon.svg`) est embarquée dans chaque exécutable.
+Les applications sont empaquetées avec **Electron** à partir du fichier HTML : l'interface est exactement celle du dépôt, sans ajout ni retouche. L'icône vient d'[`icon.svg`](icon.svg) : `scripts/make-icons.mjs` la rasterise en un jeu multi-tailles (16 → 1024 px) pour l'AppImage, un `.ico` à 7 tailles pour Windows et un `.icns` pour macOS, si bien que l'onglet du navigateur, l'en-tête, la fenêtre et le raccourci affichent la même image.
 
 | Fichier | Plateforme | Taille | Description |
 |---|---|---|---|
-| `Imbrik-1.5.0-x64-setup.exe` | Windows 64 bits | 121 Mo | Installateur (NSIS), raccourcis menu Démarrer et bureau |
-| `Imbrik-1.5.0-x64-portable.exe` | Windows 64 bits | 110 Mo | Exécutable seul, sans installation |
-| `Imbrik-1.5.0-x86_64.AppImage` | Linux 64 bits | 126 Mo | AppImage autonome, icône et entrée de bureau intégrées |
-| `Imbrik-1.5.0-arm64.AppImage` | Linux ARM 64 bits (aarch64) | 127 Mo | Même AppImage pour Raspberry Pi 4/5, serveurs ARM, Asahi Linux, etc. |
-| `Imbrik-1.5.0-arm64-mac.zip` | macOS 13+ (Apple Silicon) | 117 Mo | `Imbrik.app` signé ad hoc, à glisser dans le dossier Applications |
-| `Imbrik-1.5.0-x64-mac.zip` | macOS 13+ (Intel) | 123 Mo | `Imbrik.app` signé ad hoc, à glisser dans le dossier Applications |
+| `Imbrik-1.5.1-x64-setup.exe` | Windows 64 bits | 121 Mo | Installateur (NSIS), raccourcis menu Démarrer et bureau |
+| `Imbrik-1.5.1-x64-portable.exe` | Windows 64 bits | 110 Mo | Exécutable seul, sans installation |
+| `Imbrik-1.5.1-x86_64.AppImage` | Linux 64 bits | 126 Mo | AppImage autonome, icône et entrée de bureau intégrées |
+| `Imbrik-1.5.1-arm64.AppImage` | Linux ARM 64 bits (aarch64) | 127 Mo | Même AppImage pour Raspberry Pi 4/5, serveurs ARM, Asahi Linux, etc. |
+| `Imbrik-1.5.1-arm64-mac.zip` | macOS 13+ (Apple Silicon) | 117 Mo | `Imbrik.app` signé ad hoc, à glisser dans le dossier Applications |
+| `Imbrik-1.5.1-x64-mac.zip` | macOS 13+ (Intel) | 123 Mo | `Imbrik.app` signé ad hoc, à glisser dans le dossier Applications |
 
 Les fichiers `.exe`, `.AppImage` et `.zip` ne sont pas versionnés dans le dépôt : ils sont joints aux [releases](https://github.com/GitKernelDesign/Imbrik/releases).
 
@@ -73,7 +81,15 @@ bash scripts/build-electron.sh win      # installateur + portable seulement
 bash scripts/build-electron.sh mac      # macOS x64 + arm64 seulement
 ```
 
-Prérequis : Node.js (18 ou plus) et `electron/package.json`. Le script prépare `electron/app/index.html` depuis `Imbrik-v1.5.0.html`, installe les dépendances si besoin et laisse les artefacts dans `electron/dist/`.
+Prérequis : Node.js (18 ou plus) et `electron/package.json`. Le script rend les icônes depuis `icon.svg` (`scripts/make-icons.mjs`), prépare `electron/app/index.html` depuis `Imbrik-v1.5.1.html`, installe les dépendances si besoin et laisse les artefacts dans `electron/dist/`.
+
+Une retouche d'`icon.svg` se propage partout par une seule commande :
+
+```sh
+node scripts/make-icons.mjs      # ou : npm run icons, depuis electron/
+```
+
+Elle réécrit `electron/build/` (1024 px, `.ico` à 7 tailles, `icons/` de 16 à 1024 px) et `src-tauri/icons/` ; `scripts/build-electron.sh`, `scripts/build.sh` et `scripts/build-windows.sh` l'appellent d'eux-mêmes avant de compiler.
 
 Les AppImages se construisent aussi depuis un poste x86_64 : electron-builder
 télécharge Electron pour `arm64` et assemble l'image avec le runtime AppImage
@@ -104,7 +120,7 @@ script sur un runner `macos-latest`.
 
 ## Utilisation
 
-1. Téléchargez la version correspondant à votre système dans les releases, ou ouvrez `Imbrik-v1.5.0.html` dans un navigateur.
+1. Téléchargez la version correspondant à votre système dans les releases, ou ouvrez `Imbrik-v1.5.1.html` dans un navigateur.
 2. Renseignez la taille de vos panneaux et la liste des pièces à découper.
 3. Choisissez le critère d'optimisation et, si besoin, la largeur de coupe et la marge de rabotage.
 4. Le plan se recalcule automatiquement ; le bouton « Calculer » reste disponible.

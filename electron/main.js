@@ -11,7 +11,10 @@ const path = require("path");
 // L'interface est le fichier HTML autonome d'Imbrik, copié dans app/ par
 // scripts/prepare-ui.sh : aucune couche applicative n'est ajoutée ici.
 const PAGE = path.join(__dirname, "app", "index.html");
-const ICONE = path.join(__dirname, "build", "icon.png");
+// Icône générée depuis icon.svg par scripts/make-icons.mjs, puis copiée dans
+// app/ par scripts/prepare-ui.sh : elle est donc embarquée dans l'asar et
+// disponible pour la fenêtre comme pour le favicon du document.
+const ICONE = path.join(__dirname, "app", "icon.png");
 
 function creerFenetre() {
   const fenetre = new BrowserWindow({
@@ -19,7 +22,7 @@ function creerFenetre() {
     height: 900,
     minWidth: 960,
     minHeight: 620,
-    title: "IMBRIK 1.5.0 — Optimiseur de découpe",
+    title: "IMBRIK 1.5.1 — Optimiseur de découpe",
     icon: ICONE,
     backgroundColor: "#eef1f6",
     autoHideMenuBar: true,

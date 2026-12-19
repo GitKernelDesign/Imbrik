@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%236366f1'/%3E%3Crect x='8' y='4.5' width='8' height='5.5' rx='1.5' fill='white'/%3E%3Crect x='8' y='12' width='8' height='8' rx='1.5' fill='white' fill-opacity='0.7'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#6366f1">
 <meta name="description" content="IMBRIK — optimiseur de découpe de panneaux : plan de coupe guillotine, calcul des chutes, export CSV/PNG. 100 % local, aucune donnée envoyée.">
-<title>IMBRIK 1.5.0 - Optimiseur de Découpe</title>
+<title>IMBRIK 1.5.1 - Optimiseur de Découpe</title>
 <style>
   :root {
     --bg: #eef1f6;
@@ -81,11 +83,12 @@
     gap: 12px;
   }
 
+  /* Le logo est l'icône d'Imbrik elle-même (icon.svg, embarqué dans le
+     document) : mêmes proportions que l'icône des applications. */
   .header-logo {
     width: 38px;
     height: 38px;
-    background: var(--accent-gradient);
-    border-radius: 10px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -94,8 +97,9 @@
   }
 
   .header-logo svg {
-    width: 22px;
-    height: 22px;
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 
   header h1 {
@@ -1191,8 +1195,8 @@
     header { padding: 0 14px; height: auto; min-height: 56px; padding-top: 8px; padding-bottom: 8px; }
     header h1 { font-size: 15px; }
     header .sub { display: none; }
-    .header-logo { width: 32px; height: 32px; }
-    .header-logo svg { width: 18px; height: 18px; }
+    .header-logo { width: 32px; height: 32px; border-radius: 7px; }
+    .header-logo svg { width: 100%; height: 100%; }
     main { padding: 12px; gap: 14px; }
     .panel { padding: 14px 12px 10px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
@@ -1204,13 +1208,15 @@
 <header>
   <div class="header-brand">
     <div class="header-logo">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="4.5" width="8" height="5.5" rx="1.5" fill="#fff" fill-opacity="0.95"/>
-        <rect x="8" y="12" width="8" height="8" rx="1.5" fill="#fff" fill-opacity="0.7"/>
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- icon.svg : panneaux empilés séparés par un trait de coupe -->
+        <rect width="24" height="24" rx="5" fill="#6366f1"/>
+        <rect x="8" y="4.5" width="8" height="5.5" rx="1.5" fill="#ffffff"/>
+        <rect x="8" y="12" width="8" height="8" rx="1.5" fill="#ffffff" fill-opacity="0.7"/>
       </svg>
     </div>
     <div>
-      <h1>IMBRIK <span class="version">v1.5.0</span></h1>
+      <h1>IMBRIK <span class="version">v1.5.1</span></h1>
       <div class="sub">Imbrication de pièces sur panneaux — 100 % local, aucune donnée envoyée</div>
       <div class="sub">Développé pour la section Bois de Genech — B.Dupont — Licence GPLv3</div>
     </div>

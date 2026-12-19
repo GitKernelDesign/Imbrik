@@ -1,6 +1,6 @@
 [package]
 name = "imbrik"
-version = "1.5.0"
+version = "1.5.1"
 description = "Optimiseur de découpe de panneaux"
 authors = ["Imbrik"]
 license = "GPL-3.0-or-later"
